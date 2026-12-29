@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OddsLink | Data Explorer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="assets/demo-data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="brand"><span class="logo">↗</span><div>ODDS<span>EXPLORER</span><small>OddsLink analytics</small></div></div><span id="mode" class="badge">DEMO DATA</span></header>
+  <main>
+    <div class="intro"><div><h1>Odds data explorer</h1><p>Inspect source odds, compare bookmakers and calculate potential arbitrage.</p></div><button id="demo" class="secondary">Load demo</button></div>
+    <section class="panel connection">
+      <div><h2>Data connection</h2><p id="connection-note">Start the local Python server to use your API key.</p></div>
+      <label>League<select id="sport"><option value="nba">NBA</option><option value="nfl">NFL</option><option value="nhl">NHL</option><option value="mlb">MLB</option><option value="ncaaf">College football</option><option value="ncaab">College basketball</option></select></label>
+      <button id="fetch">Retrieve live odds</button>
+      <label class="upload secondary">Import JSON<input id="upload" type="file" accept=".json,application/json"></label>
+      <p id="status" role="status" class="connection-status">No API key needed for demo data.</p>
+    </section>
+    <section class="metrics">
+      <div class="panel metric"><span>Events</span><strong id="events">0</strong><small>Fixtures loaded</small></div>
+      <div class="panel metric"><span>Bookmakers / sources</span><strong id="books">0</strong><small>Unique data sources</small></div>
+      <div class="panel metric"><span>Quotes</span><strong id="quotes">0</strong><small>Individual prices</small></div>
+      <div class="panel metric"><span>Potential arbitrage</span><strong id="opportunities" class="positive">0</strong><small>Before costs</small></div>
+    </section>
+    <nav class="tabs" aria-label="Data view"><button class="tab selected" data-view="odds">Odds table</button><button class="tab" data-view="arb">Arbitrage</button><button class="tab" data-view="raw">Raw JSON</button></nav>
+    <section id="odds-view" class="panel view">
+      <div class="panel-head"><div><h2>Odds table</h2><p>All quotes returned by the source.</p></div><button class="secondary" id="csv">Export CSV</button></div>
+      <div class="filters"><label>Search<input id="search" placeholder="Team or bookmaker"></label><label>Market<select id="market"><option value="">All markets</option><option value="h2h">Moneyline</option><option value="spreads">Spread</option><option value="totals">Total</option></select></label></div>
+      <div class="table-scroll"><table><thead><tr><th>Event</th><th>Bookmaker</th><th>Market</th><th>Outcome</th><th>Line</th><th>Decimal</th><th>American</th><th>Updated</th></tr></thead><tbody id="odds-body"></tbody></table></div><p id="row-count" class="foot"></p>
+    </section>
+    <section id="arb-view" class="view arb-layout" hidden>
+      <div class="panel"><div class="panel-head"><div><h2>Arbitrage candidates</h2><p>Two-outcome, full-game markets with matching half-point lines; gross return before fees.</p></div></div><div class="table-scroll"><table><thead><tr><th>Event / Market</th><th>Best quotes</th><th>Gross ROI</th></tr></thead><tbody id="arb-body"></tbody></table></div><p id="arb-empty" class="foot"></p></div>
+      <div class="panel calc"><h2>Stake simulator</h2><p>Hypothetical equal-payout allocation.</p><label>Total hypothetical stake ($)<input id="stake" type="number" min="0" step="50" value="1000"></label><div id="calc-body"></div></div>
+    </section>
+    <section id="raw-view" class="panel view" hidden><div class="panel-head"><div><h2>Raw API response</h2><p>Inspect the original data without transformations.</p></div><button class="secondary" id="download">Export JSON</button></div><pre id="json"></pre></section>
+    <footer>Read-only analysis. Demo quotes are fictional. Live prices can move, differ in settlement rules, or have fees and limits. No bets are placed.</footer>
+  </main>
+</body></html>
